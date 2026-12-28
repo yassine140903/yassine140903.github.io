@@ -1,526 +1,366 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Yassine Ben Jemaa — ML Engineer</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
-  <style>
-    :root {
-      --bg: #050505;
-      --bg2: #0c0c0c;
-      --bg3: #141414;
-      --border: rgba(255,255,255,0.07);
-      --border-hover: rgba(255,255,255,0.16);
-      --text: #efefef;
-      --text2: #8a8a8a;
-      --text3: #4a4a4a;
-      --accent: #ffffff;
-      --font: 'DM Sans', sans-serif;
-      --mono: 'DM Mono', monospace;
-    }
-
-    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: var(--font);
-      font-size: 15px;
-      line-height: 1.7;
-      overflow-x: hidden;
-    }
-
-    body::before {
-      content: '';
-      position: fixed; inset: 0;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
-      pointer-events: none; z-index: 0; opacity: 0.3;
-    }
-
-    /* NAV */
-    nav {
-      position: fixed; top: 0; left: 0; right: 0;
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 1.2rem 3rem;
-      background: rgba(5,5,5,0.88);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border);
-      z-index: 100;
-    }
-    .nav-logo {
-      font-family: var(--mono); font-size: 14px;
-      color: var(--accent); letter-spacing: 0.05em;
-    }
-    .nav-links { display: flex; gap: 2rem; }
-    .nav-links a {
-      font-size: 13px; color: var(--text2); text-decoration: none;
-      transition: color 0.2s; letter-spacing: 0.03em;
-    }
-    .nav-links a:hover { color: var(--text); }
-
-    /* SECTIONS */
-    section {
-      position: relative; z-index: 1;
-      max-width: 780px; margin: 0 auto;
-      padding: 6rem 2rem;
-      opacity: 0; transform: translateY(28px);
-      transition: opacity 0.6s ease, transform 0.6s ease;
-    }
-    section.visible { opacity: 1; transform: translateY(0); }
-
-    /* HERO */
-    #hero {
-      min-height: 100vh;
-      display: flex; flex-direction: column; justify-content: center;
-      padding-top: 8rem;
-    }
-    .hero-tag {
-      display: inline-flex; align-items: center; gap: 8px;
-      font-family: var(--mono); font-size: 12px; color: var(--text2);
-      margin-bottom: 1.5rem; letter-spacing: 0.08em;
-    }
-    .hero-tag::before {
-      content: '';
-      display: inline-block; width: 6px; height: 6px;
-      border-radius: 50%; background: var(--accent);
-      animation: pulse 2s infinite;
-    }
-    @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.3; transform: scale(0.7); }
-    }
-    .hero h1 {
-      font-size: clamp(36px, 7vw, 58px);
-      font-weight: 300; line-height: 1.1;
-      color: var(--text); margin-bottom: 1.2rem;
-      letter-spacing: -0.03em;
-    }
-    .hero h1 span { font-weight: 600; }
-    .hero-desc {
-      font-size: 16px; color: var(--text2);
-      max-width: 500px; margin-bottom: 2.5rem; line-height: 1.8;
-    }
-    .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
-    .btn-primary {
-      font-family: var(--font); font-size: 13px; font-weight: 500;
-      padding: 10px 24px; border-radius: 6px;
-      background: var(--accent); color: var(--bg);
-      border: none; cursor: pointer; transition: opacity 0.2s, transform 0.15s;
-      letter-spacing: 0.02em; text-decoration: none;
-    }
-    .btn-primary:hover { opacity: 0.85; transform: translateY(-1px); }
-    .btn-outline {
-      font-family: var(--font); font-size: 13px;
-      padding: 10px 24px; border-radius: 6px;
-      background: transparent; color: var(--text);
-      border: 1px solid var(--border-hover); cursor: pointer;
-      transition: border-color 0.2s, background 0.2s, transform 0.15s;
-      text-decoration: none;
-    }
-    .btn-outline:hover { border-color: var(--text3); background: var(--bg3); transform: translateY(-1px); }
-
-    /* SECTION HEADER */
-    .section-header {
-      display: flex; align-items: center; gap: 12px; margin-bottom: 2.5rem;
-    }
-    .section-label {
-      font-family: var(--mono); font-size: 11px;
-      color: var(--text2); letter-spacing: 0.1em; text-transform: uppercase;
-      white-space: nowrap;
-    }
-    .section-line { flex: 1; height: 1px; background: var(--border); }
-
-    /* ABOUT */
-    .about-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 10px; margin-bottom: 1.5rem;
-    }
-    .about-card {
-      background: var(--bg2); border: 1px solid var(--border);
-      border-radius: 10px; padding: 1.1rem 1.2rem;
-      transition: border-color 0.2s;
-    }
-    .about-card:hover { border-color: var(--border-hover); }
-    .about-card .label {
-      font-family: var(--mono); font-size: 10px;
-      color: var(--text3); letter-spacing: 0.08em; margin-bottom: 6px;
-      text-transform: uppercase;
-    }
-    .about-card .value { font-size: 13px; color: var(--text); line-height: 1.5; }
-
-    /* TIMELINE */
-    .timeline { display: flex; flex-direction: column; gap: 10px; }
-    .tl-item {
-      display: flex; gap: 14px; align-items: flex-start;
-      background: var(--bg2); border: 1px solid var(--border);
-      border-radius: 10px; padding: 1.1rem 1.2rem;
-      transition: border-color 0.2s, background 0.2s;
-    }
-    .tl-item:hover { border-color: var(--border-hover); background: var(--bg3); }
-    .tl-icon {
-      width: 34px; height: 34px; border-radius: 8px; flex-shrink: 0;
-      display: flex; align-items: center; justify-content: center; font-size: 16px;
-      background: rgba(255,255,255,0.05); color: var(--text2);
-    }
-    .tl-body { flex: 1; }
-    .tl-title { font-size: 14px; font-weight: 500; color: var(--text); }
-    .tl-sub { font-size: 13px; color: var(--text2); margin-top: 2px; }
-    .tl-date {
-      font-family: var(--mono); font-size: 11px;
-      color: var(--text3); margin-top: 5px;
-    }
-    .tl-badge {
-      display: inline-block; font-size: 10px; padding: 2px 8px;
-      border-radius: 4px; background: rgba(255,255,255,0.08);
-      color: var(--text); margin-left: 8px; font-family: var(--mono);
-      vertical-align: middle;
-    }
-
-    /* PROJECTS */
-    .projects-grid { display: flex; flex-direction: column; gap: 10px; }
-    .project-card {
-      background: var(--bg2); border: 1px solid var(--border);
-      border-radius: 10px; padding: 1.3rem 1.4rem;
-      transition: border-color 0.2s, background 0.2s;
-    }
-    .project-card:hover { border-color: var(--border-hover); background: var(--bg3); }
-    .project-name {
-      font-size: 14px; font-weight: 500; color: var(--text); margin-bottom: 4px;
-    }
-    .project-desc { font-size: 13px; color: var(--text2); line-height: 1.6; margin-bottom: 10px; }
-    .project-tags { display: flex; flex-wrap: wrap; gap: 6px; }
-    .project-tag {
-      font-family: var(--mono); font-size: 10px;
-      padding: 3px 9px; border-radius: 4px;
-      background: rgba(255,255,255,0.05); color: var(--text3);
-      letter-spacing: 0.03em;
-    }
-
-    /* SKILLS */
-    .skills-category { margin-bottom: 1.2rem; }
-    .skills-category-label {
-      font-family: var(--mono); font-size: 10px;
-      color: var(--text3); letter-spacing: 0.08em;
-      text-transform: uppercase; margin-bottom: 8px;
-    }
-    .skills-row { display: flex; flex-wrap: wrap; gap: 6px; }
-    .skill-pill {
-      font-size: 12px; padding: 5px 13px; border-radius: 99px;
-      border: 1px solid var(--border); color: var(--text2);
-      background: var(--bg2); cursor: default;
-      transition: border-color 0.2s, color 0.2s;
-      font-family: var(--mono); letter-spacing: 0.02em;
-    }
-    .skill-pill:hover { border-color: var(--border-hover); color: var(--text); }
-    .skill-pill.core {
-      background: rgba(255,255,255,0.06); color: var(--text);
-      border-color: rgba(255,255,255,0.18);
-    }
-
-    /* CONTACT */
-    .contact-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-      gap: 10px;
-    }
-    .contact-card {
-      background: var(--bg2); border: 1px solid var(--border);
-      border-radius: 10px; padding: 1.1rem 1.2rem;
-      display: flex; align-items: center; gap: 12px;
-      text-decoration: none; transition: border-color 0.2s, background 0.2s, transform 0.15s;
-    }
-    .contact-card:hover {
-      border-color: var(--border-hover); background: var(--bg3);
-      transform: translateY(-2px);
-    }
-    .contact-card i { font-size: 20px; color: var(--text2); }
-    .contact-label { font-size: 13px; font-weight: 500; color: var(--text); }
-    .contact-sub { font-size: 11px; color: var(--text3); font-family: var(--mono); }
-
-    /* FOOTER */
-    footer {
-      text-align: center; padding: 2rem;
-      font-family: var(--mono); font-size: 11px;
-      color: var(--text3); border-top: 1px solid var(--border);
-      position: relative; z-index: 1;
-    }
-
-    ::-webkit-scrollbar { width: 4px; }
-    ::-webkit-scrollbar-track { background: var(--bg); }
-    ::-webkit-scrollbar-thumb { background: var(--bg3); border-radius: 2px; }
-
-    @media (max-width: 600px) {
-      nav { padding: 1rem 1.5rem; }
-      .nav-links { gap: 1.2rem; }
-      section { padding: 5rem 1.5rem; }
-      .about-grid { grid-template-columns: 1fr; }
-      .contact-grid { grid-template-columns: 1fr; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yassine Ben Jemaa, ML/AI engineer</title>
+<meta name="description" content="ML/AI engineer and final-year software engineering student in Tunis, building production machine learning: anomaly detection, retrieval, speech and risk models. Available for a six-month internship from January 2027 in France or Germany.">
+<link rel="canonical" href="https://yassine140903.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yassine140903.github.io/">
+<meta property="og:title" content="Yassine Ben Jemaa, ML/AI engineer">
+<meta property="og:description" content="One tile on the wall is wrong. Can you find it before the model does? Projects in anomaly detection, retrieval, speech and risk.">
+<meta property="og:image" content="https://yassine140903.github.io/assets/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/kufam-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+<a class="skip" href="#work">Skip to the projects</a>
 
-<nav>
-  <span class="nav-logo">ybj.dev</span>
-  <div class="nav-links">
-    <a href="#about">About</a>
+<header class="nav">
+  <a class="brand" href="#top">Yassine Ben Jemaa</a>
+  <nav aria-label="Main">
     <a href="#experience">Experience</a>
-    <a href="#projects">Projects</a>
-    <a href="#skills">Skills</a>
+    <a href="#work">Work</a>
+    <a href="#about">About</a>
+    <a href="#certificates">Certificates</a>
     <a href="#contact">Contact</a>
-  </div>
-</nav>
+  </nav>
+  <button id="motion" type="button" aria-pressed="false"><span>Pause motion</span></button>
+</header>
 
-<!-- HERO -->
-<section id="hero" class="hero">
-  <div class="hero-tag">ML ENGINEER · MLOPS</div>
-  <h1>Yassine<br><span>Ben Jemaa</span></h1>
-  <p class="hero-desc">
-    Software Engineering student building production ML systems — not just notebooks.
-    Self-taught specialization in machine learning engineering and MLOps.
-  </p>
-  <div class="hero-btns">
-    <a class="btn-primary" href="#contact">Get in touch</a>
-    <a class="btn-outline" href="#projects">View projects</a>
+<main>
+<section class="hero" id="top" data-bg="white" aria-labelledby="name">
+  <canvas id="wall" aria-hidden="true"></canvas>
+  <div class="block" id="intro">
+    <h1 id="name">Yassine Ben&nbsp;Jemaa</h1>
+    <p class="role">ML/AI engineer</p>
+    <p class="lead">I build machine learning for production, then measure honestly whether it works.</p>
+    <p>Final-year software engineering student in Tunis, looking for a six-month end-of-studies internship (PFE) in France or Germany <strong>from January 2027</strong>.</p>
+    <p class="actions"><a class="btn" href="#work">See the work</a><a class="btn ghost" href="assets/cv/Yassine_Ben_Jemaa_CV_EN.pdf" download>Download CV</a><a href="assets/cv/Yassine_Ben_Jemaa_CV_FR.pdf" download hreflang="fr">CV in French</a></p>
+    <p class="actions links"><a href="mailto:benjemaayassine00@gmail.com">Email</a><a href="https://github.com/yassine140903">GitHub</a><a href="https://www.linkedin.com/in/yassine-ben-jemaa-64a44732b/">LinkedIn</a></p>
   </div>
-</section>
-
-<!-- ABOUT -->
-<section id="about">
-  <div class="section-header">
-    <span class="section-label">01 — About</span>
-    <div class="section-line"></div>
-  </div>
-  <div class="about-grid">
-    <div class="about-card">
-      <div class="label">University</div>
-      <div class="value">Faculté des Sciences de Tunis — UTM</div>
-    </div>
-    <div class="about-card">
-      <div class="label">Degree</div>
-      <div class="value">Software Engineering · graduating 2027</div>
-    </div>
-    <div class="about-card">
-      <div class="label">Specialization</div>
-      <div class="value">ML Engineering · MLOps · Data Science</div>
-    </div>
-    <div class="about-card">
-      <div class="label">Looking for</div>
-      <div class="value">PFE internship in Europe — Jan 2027</div>
-    </div>
+  <div class="block" id="game">
+    <p id="game-text" aria-live="polite">One tile on this wall is wrong. Find it, or let a small model look for you.</p>
+    <div id="game-bars" aria-hidden="true" hidden></div>
+    <p class="game-row"><button class="btn" id="game-run" type="button">Let the model look</button><span id="game-score">You 0, model 0</span></p>
   </div>
 </section>
 
-<!-- EXPERIENCE -->
-<section id="experience">
-  <div class="section-header">
-    <span class="section-label">02 — Experience & Certifications</span>
-    <div class="section-line"></div>
-  </div>
-  <div class="timeline">
-
-    <div class="tl-item">
-      <div class="tl-icon"><i class="ti ti-brain"></i></div>
-      <div class="tl-body">
-        <div class="tl-title">ML Engineer Intern — Amen Bank </div>
-        <div class="tl-sub">Production ML systems · model deployment · MLOps pipelines</div>
-        <div class="tl-date">2026</div>
-      </div>
-    </div>
-
-    <div class="tl-item">
-      <div class="tl-icon"><i class="ti ti-chart-bar"></i></div>
-      <div class="tl-body">
-        <div class="tl-title">BI Engineer Intern — Poulina Group Holding</div>
-        <div class="tl-sub">Power BI dashboards · ETL pipelines · Power Apps · SSIS</div>
-        <div class="tl-date">Jul 2025 · 1 month</div>
-      </div>
-    </div>
-
-    <div class="tl-item">
-      <div class="tl-icon"><i class="ti ti-chart-bar"></i></div>
-      <div class="tl-body">
-        <div class="tl-title">BI Engineer Intern — Poulina Group Holding</div>
-        <div class="tl-sub">Power BI dashboards · Microsoft Power Apps</div>
-        <div class="tl-date">Jul 2024 · 1 month</div>
-      </div>
-    </div>
-
-    <div class="tl-item">
-      <div class="tl-icon"><i class="ti ti-certificate"></i></div>
-      <div class="tl-body">
-        <div class="tl-title">NVIDIA DLI — Fundamentals of Deep Learning</div>
-        <div class="tl-sub">Deep neural networks · CNNs · data augmentation · transfer learning</div>
-        <div class="tl-date">Certified</div>
-      </div>
-    </div>
-
-    <div class="tl-item">
-      <div class="tl-icon"><i class="ti ti-cloud"></i></div>
-      <div class="tl-body">
-        <div class="tl-title">AWS — Cloud Quest: Cloud Practitioner</div>
-        <div class="tl-sub">Amazon Web Services training badge</div>
-        <div class="tl-date">Issued Feb 2026</div>
-      </div>
-    </div>
-
-  </div>
+<section class="exp" data-bg="cobalt" id="experience">
+  <h2>Experience and studies</h2>
+  <ol>
+    <li><p class="when">June to July 2026</p><div><h3>Machine learning engineer intern, Amen Bank</h3><p>Sole engineer on a real-time anomaly detection platform for branch teller operations, designed for branch supervisors and the compliance team. Encoded Tunisian anti-money-laundering rules next to the models, and automated retraining on three triggers: a weekly schedule, detected drift, and disagreement with supervisors. <a href="#anomaly">Try a small version</a></p></div></li>
+    <li><p class="when">July 2025 and July 2024</p><div><h3>Business intelligence intern, Poulina Group Holding</h3><p>Two summers: an SSIS pipeline bringing several SQL Server databases together, an internal management app in Power Apps, and a Power BI dashboard to follow business indicators.</p></div></li>
+    <li><p class="when">2022 to 2027</p><div><h3>Engineering degree in software engineering, Faculty of Sciences of Tunis</h3><p>National engineering diploma (five years after the baccalaureate), University of Tunis El Manar.</p></div></li>
+    <li><p class="when">2022</p><div><h3>Baccalaureate in mathematics</h3><p>With high distinction (mention très bien).</p></div></li>
+  </ol>
 </section>
 
-<!-- PROJECTS -->
-<section id="projects">
-  <div class="section-header">
-    <span class="section-label">03 — Projects</span>
-    <div class="section-line"></div>
-  </div>
-  <div class="projects-grid">
-
-    <div class="project-card">
-      <div class="project-name">Real-Time Behavioral Anomaly Detection</div>
-      <div class="project-desc">Streaming anomaly detection platform using autoencoder + LSTM with SHAP-based explainability, orchestrated with Airflow and tracked via MLflow.</div>
-      <div class="project-tags">
-        <span class="project-tag">Kafka</span>
-        <span class="project-tag">MLflow</span>
-        <span class="project-tag">Airflow</span>
-        <span class="project-tag">SHAP</span>
-        <span class="project-tag">Evidently</span>
-      </div>
-    </div>
-
-    <div class="project-card">
-      <div class="project-name">GDPR RAG Knowledge Platform</div>
-      <div class="project-desc">Hybrid retrieval system combining BM25 + dense retrieval with reciprocal rank fusion and cross-encoder reranking for regulatory document Q&A.</div>
-      <div class="project-tags">
-        <span class="project-tag">LangChain</span>
-        <span class="project-tag">FastAPI</span>
-        <span class="project-tag">PostgreSQL</span>
-        <span class="project-tag">Cross-encoder</span>
-      </div>
-    </div>
-
-    <div class="project-card">
-      <div class="project-name">Monte Carlo Options Pricing</div>
-      <div class="project-desc">GBM, Merton jump-diffusion, and Heston model with QE discretization. Computes VaR/CVaR risk metrics with a FastAPI + React frontend.</div>
-      <div class="project-tags">
-        <span class="project-tag">FastAPI</span>
-        <span class="project-tag">React</span>
-        <span class="project-tag">NumPy</span>
-        <span class="project-tag">Stochastic Models</span>
-      </div>
-    </div>
-
-    <div class="project-card">
-      <div class="project-name">MS MARCO Search Engine</div>
-      <div class="project-desc">Multi-stage information retrieval pipeline with BM25 first-stage retrieval, dense passage re-ranking, and evaluation on the MS MARCO benchmark.</div>
-      <div class="project-tags">
-        <span class="project-tag">PyTorch</span>
-        <span class="project-tag">HuggingFace</span>
-        <span class="project-tag">BM25</span>
-        <span class="project-tag">Dense Retrieval</span>
-      </div>
-    </div>
-
-  </div>
+<section class="opening" id="work" data-bg="white">
+  <h2>Seven projects you can&nbsp;try</h2>
+  <p>Each one has a small working version that runs in your browser. The results quoted beside them are copied from the repositories, including the ones that didn’t go my way.</p>
 </section>
 
-<!-- SKILLS -->
-<section id="skills">
-  <div class="section-header">
-    <span class="section-label">04 — Skills & Tools</span>
-    <div class="section-line"></div>
+<article class="room wide" data-bg="cobalt" id="anomaly">
+  <header>
+    <h3>Catching odd transactions at a bank counter</h3>
+    <p class="lead">Every withdrawal, deposit, transfer and cheque passes through a four-stage Kafka pipeline. An autoencoder judges the single event, an LSTM compares it with the client’s history, and banking rules can raise an alert but never lower one.</p>
+  </header>
+  <div class="demo">
+    <div class="stream">
+      <canvas id="stream" role="img" aria-label="Transactions flowing from raw events through enrichment and scoring into four alert levels"></canvas>
+      <ul id="stream-log" aria-label="Latest alerts"></ul>
+    </div>
+    <div class="buttons" id="stream-buttons" aria-label="Send a suspicious transaction">
+      <button type="button" data-v="spike">Send a huge withdrawal</button>
+      <button type="button" data-v="smurf">Split a deposit in three</button>
+      <button type="button" data-v="repeat">Repeat a transfer</button>
+      <button type="button" data-v="cheque">Cheque near the ceiling</button>
+    </div>
+    <p class="note">Simplified: synthetic events, the project’s real thresholds and rules, and a one-variable score standing in for the two networks.</p>
   </div>
-
-  <div class="skills-category">
-    <div class="skills-category-label">ML / Deep Learning</div>
-    <div class="skills-row">
-      <span class="skill-pill core">Python</span>
-      <span class="skill-pill core">PyTorch</span>
-      <span class="skill-pill core">TensorFlow</span>
-      <span class="skill-pill">scikit-learn</span>
-      <span class="skill-pill">HuggingFace</span>
-      <span class="skill-pill">Pandas</span>
-      <span class="skill-pill">NumPy</span>
+  <div class="below">
+    <dl class="figures">
+      <div><dt>AUC, autoencoder</dt><dd>0.97</dd></div>
+      <div><dt>AUC, LSTM</dt><dd>0.94</dd></div>
+      <div><dt>Docker services</dt><dd>20</dd></div>
+    </dl>
+    <div>
+      <p><strong>My part.</strong> I built all of it during my internship at Amen Bank in June and July 2026: data, models, streaming, retraining, monitoring and the supervisors’ dashboard. Every alert carries the SHAP features that caused it.</p>
+      <p class="limit">Scored on synthetic data and demonstrated internally, not in production.</p>
     </div>
   </div>
+  <footer><p>PyTorch, Redpanda, Redis, PostgreSQL, Airflow, MLflow, Prometheus, SHAP, FastAPI, Streamlit</p><a class="btn" href="https://github.com/yassine140903/Real-Time-User-Behavior-Anomaly-Detection-Platform">Open the repository</a></footer>
+</article>
 
-  <div class="skills-category">
-    <div class="skills-category-label">MLOps</div>
-    <div class="skills-row">
-      <span class="skill-pill core">MLflow</span>
-      <span class="skill-pill core">Airflow</span>
-      <span class="skill-pill">Docker</span>
-      <span class="skill-pill">Evidently</span>
+<article class="room right" data-bg="white" id="gdpr">
+  <header>
+    <h3>A GDPR assistant tested on questions people really ask</h3>
+    <p class="lead">Ask about your data rights in everyday words and get an answer that cites its articles. I built four versions and checked each one against 91 key facts from 35 real questions.</p>
+    <p><strong>The judge was judged too.</strong> I graded 25 answers by hand before trusting the LLM that scores them. On faithfulness it passed 56% of the answers; I passed 12%. So that number is shown and never used to compare systems.</p>
+    <p class="limit">Known gap: the agent never asked for a missing detail in the 8 cases that needed it.</p>
+  </header>
+  <div class="demo">
+    <p class="score"><b id="facts-n">24</b> of 91 key facts present in the answers</p>
+    <div id="facts" role="img" aria-label="24 of 91 key facts present"></div>
+    <p class="note">One column per question, one dot per fact.</p>
+    <div class="buttons" id="facts-buttons" aria-label="Choose a version">
+      <button type="button" data-v="0" aria-pressed="true">Baseline</button>
+      <button type="button" data-v="1" aria-pressed="false">Better retrieval</button>
+      <button type="button" data-v="2" aria-pressed="false">Router</button>
+      <button type="button" data-v="3" aria-pressed="false">Agent</button>
+    </div>
+    <p id="facts-note" class="say" aria-live="polite"></p>
+  </div>
+  <footer><p>FastAPI, Qdrant, Elasticsearch, sentence-transformers, Prometheus, Grafana, Docker, about 650 unit tests</p><a class="btn" href="https://github.com/yassine140903/production-rag-pipeline">Open the repository</a></footer>
+</article>
+
+<article class="room wide" data-bg="yellow" id="speech">
+  <header>
+    <h3>Teaching speech models Tunisian Arabic</h3>
+    <p class="lead">Tunisian speakers slip into French mid-sentence, and off-the-shelf models fall apart. This course project fine-tunes speech and translation models on TEDx talks, then chains them from Tunisian audio to English text.</p>
+  </header>
+  <div class="demo">
+    <p class="score"><b id="wave-n">119</b> errors per 100 spoken words</p>
+    <canvas id="wave" role="img" aria-label="Whisper-small as downloaded makes 119 errors per 100 words"></canvas>
+    <div class="buttons" id="wave-buttons" aria-label="Choose a speech model">
+      <button type="button" data-v="zero" aria-pressed="true">Whisper, as downloaded</button>
+      <button type="button" data-v="whisper" aria-pressed="false">Whisper, fine-tuned</button>
+      <button type="button" data-v="bert" aria-pressed="false">w2v-BERT, fine-tuned</button>
+    </div>
+    <p id="wave-note" class="say" aria-live="polite">Whisper-small as downloaded makes 119 errors per 100 words: it gets nearly everything wrong and adds words nobody said.</p>
+  </div>
+  <div class="below two">
+    <div>
+      <h4>From audio to English, BLEU on the test talks</h4>
+      <ul class="bleu">
+        <li style="--v:6.35"><span>One model, as downloaded</span><b>6.4</b></li>
+        <li style="--v:19.97"><span>One model, fine-tuned</span><b>20.0</b></li>
+        <li style="--v:29.33" class="top"><span>Two models chained, fine-tuned</span><b>29.3</b></li>
+        <li style="--v:33.44" class="cap"><span>Ceiling: a human transcript, translated</span><b>33.4</b></li>
+      </ul>
+    </div>
+    <div>
+      <p><strong>What worked.</strong> Fine-tuning took Whisper from 119 errors per 100 words to 36, and w2v-BERT reached 26. For translation, chaining w2v-BERT with NLLB beat a single model on all six test talks.</p>
+      <p class="limit">Small test set, one training run per model.</p>
     </div>
   </div>
+  <footer><p>w2v-BERT 2.0, Whisper, NLLB-600M, Hugging Face, Kaggle GPUs</p><a class="btn" href="https://github.com/yassine140903/TEDxTN">Open the repository</a><a class="btn ghost" href="https://www.kaggle.com/code/yassine2003/tedxtn-demo">Kaggle demo</a></footer>
+</article>
 
-  <div class="skills-category">
-    <div class="skills-category-label">Data / Backend</div>
-    <div class="skills-row">
-      <span class="skill-pill core">PostgreSQL</span>
-      <span class="skill-pill core">Kafka</span>
-      <span class="skill-pill">FastAPI</span>
-      <span class="skill-pill">SQL</span>
+<article class="room left" data-bg="cobalt" id="pricing">
+  <div class="demo">
+    <canvas id="paths" role="img" aria-label="Simulated price paths over one year with a histogram of where they end"></canvas>
+    <div class="buttons" id="mc-model" aria-label="Choose a price model">
+      <button type="button" data-v="gbm" aria-pressed="true">Smooth</button>
+      <button type="button" data-v="merton" aria-pressed="false">With jumps</button>
+      <button type="button" data-v="heston" aria-pressed="false">Changing volatility</button>
+    </div>
+    <div class="sliders">
+      <label for="mc-k">Strike <output id="mc-k-out">105</output><input id="mc-k" type="range" min="70" max="140" value="105"></label>
+      <label for="mc-v">Volatility <output id="mc-v-out">25%</output><input id="mc-v" type="range" min="10" max="60" value="25"></label>
     </div>
   </div>
+  <header>
+    <h3>Pricing options by simulating the market</h3>
+    <p class="lead">Fits three models of how prices move to real market history, simulates thousands of futures, and prices options from them with Greeks and confidence intervals.</p>
+    <dl class="figures live">
+      <div><dt>Call price so far</dt><dd id="mc-price">…</dd></div>
+      <div><dt>95% interval</dt><dd id="mc-ci">…</dd></div>
+      <div><dt id="mc-ref-name">Exact formula</dt><dd id="mc-ref">…</dd></div>
+      <div><dt>Paths simulated</dt><dd id="mc-n">0</dd></div>
+    </dl>
+    <p class="limit">The changing-volatility model is fitted to past returns, not live option prices.</p>
+  </header>
+  <footer><p>NumPy, SciPy, FastAPI, React, PostgreSQL, MLflow, Docker, 491 tests</p><a class="btn" href="https://github.com/yassine140903/monte-carlo-pricer">Open the repository</a></footer>
+</article>
 
-  <div class="skills-category">
-    <div class="skills-category-label">Tools & Cloud</div>
-    <div class="skills-row">
-      <span class="skill-pill">Git</span>
-      <span class="skill-pill">Linux</span>
-      <span class="skill-pill">AWS</span>
-      <span class="skill-pill">Power BI</span>
-    </div>
+<article class="room wide" data-bg="white" id="credit">
+  <header>
+    <h3>Forecasting five years of mortgages from 2008</h3>
+    <p class="lead">Where will 405,672 US home loans stand sixty months after December 2008? A LightGBM model that looks at each borrower, against a plain Markov matrix that treats them all alike.</p>
+  </header>
+  <div class="demo">
+    <div class="sliders one"><label for="month"><span id="month-out" class="month">60 months after December 2008</span><input id="month" type="range" min="0" max="60" value="60"></label></div>
+    <div id="book"></div>
+    <ul class="key"><li class="k0">Paying on time</li><li class="k1">Behind on payments</li><li class="k2">Paid off</li><li class="k3">Defaulted</li></ul>
   </div>
-</section>
+  <div class="below two">
+    <p><strong>The result that matters most went wrong.</strong> The learned model describes the whole book far better: off by 43 points in total at five years, against 71. But it badly underestimates defaults, the number a bank cares about, and does worse there than the simple baseline. The paper says so.</p>
+    <p class="defaults"><strong>Share of loans in default at this month</strong><span id="default-out"></span></p>
+  </div>
+  <footer><p>LightGBM, Markov chains, 69.5 million loan-months of Freddie Mac data</p><a class="btn" href="https://github.com/yassine140903/credit-migration/blob/main/docs/paper.pdf">Read the paper</a><a class="btn ghost" href="https://github.com/yassine140903/credit-migration">Open the repository</a></footer>
+</article>
 
-<!-- CONTACT -->
-<section id="contact">
-  <div class="section-header">
-    <span class="section-label">05 — Contact</span>
-    <div class="section-line"></div>
+<article class="room right" data-bg="sky" id="leakage">
+  <header>
+    <h3>How much a data leak flatters a model</h3>
+    <p class="lead">I built the same customer model twice. Once with only what was known on each date, once with the common mistake of joining today’s customer table onto the past. Nothing crashes, and the broken one looks better.</p>
+    <dl class="figures">
+      <div><dt>AUC the leaky model reports</dt><dd>0.843</dd></div>
+      <div><dt>AUC it delivers</dt><dd>0.738</dd></div>
+      <div><dt>AUC of the correct model</dt><dd>0.792</dd></div>
+    </dl>
+    <p><strong>What I got wrong.</strong> I wrote my predictions down first and expected the leaky model to collapse to 0.50 to 0.60. It didn’t, because AUC only measures ranking and the leak kept customers in nearly the same order.</p>
+  </header>
+  <div class="demo">
+    <svg id="leak" height="150" role="img" aria-label="One customer’s orders over a year, split by the prediction date"></svg>
+    <div class="sliders one"><label for="cut">Move the prediction date<input id="cut" type="range" min="0" max="365" value="190"></label></div>
+    <table>
+      <thead><tr><td></td><th scope="col">Correct</th><th scope="col">Leaky</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Orders</th><td id="ok-orders"></td><td id="bad-orders"></td></tr>
+        <tr><th scope="row">Total spend</th><td id="ok-spend"></td><td id="bad-spend"></td></tr>
+        <tr><th scope="row">Days since last order</th><td id="ok-last"></td><td id="bad-last"></td></tr>
+      </tbody>
+    </table>
+    <p id="leak-note" class="say"></p>
+    <p class="note">The customer is invented; the results on the page come from 84,536 real rows.</p>
   </div>
-  <div class="contact-grid">
-    <a class="contact-card" href="https://www.linkedin.com/in/yassine-ben-jemaa-64a44732b/" target="_blank">
-      <i class="ti ti-brand-linkedin"></i>
-      <div>
-        <div class="contact-label">LinkedIn</div>
-        <div class="contact-sub">yassine-ben-jemaa</div>
-      </div>
+  <footer><p>DuckDB, pandas, LightGBM, ASOF joins, three independent implementations checked against each other</p><a class="btn" href="https://github.com/yassine140903/leakage-lab">Open the repository</a></footer>
+</article>
+
+<article class="room left" data-bg="green" id="oliveoil">
+  <div class="demo">
+    <svg id="olive" height="340" role="img" aria-label="Export price of olive oil in dollars per kilo, Italy above Tunisia every year from 2012 to 2023"></svg>
+    <p id="olive-out" class="say" aria-live="polite"></p>
+    <div class="sliders one"><label for="year">Pick a year<input id="year" type="range" min="0" max="11" value="8"></label></div>
+  </div>
+  <header>
+    <h3>Where the value in olive oil goes</h3>
+    <p class="lead">Tunisia ships olive oil in bulk; Italy bottles it and sells it on. A three-page Power BI report on a pipeline I wrote from scratch: UN trade data and Olive Council files, through Python, dbt and DuckDB.</p>
+    <dl class="figures">
+      <div><dt>dbt tests</dt><dd>118</dd></div>
+      <div><dt>gap to official Olive Council data</dt><dd>3.7%</dd></div>
+    </dl>
+    <p class="limit">Trade data shows border prices, not who keeps the profit.</p>
+  </header>
+  <footer><p>Power BI, DAX, dbt, DuckDB, Dagster, UN Comtrade API</p><a class="btn" href="https://github.com/yassine140903/olive-oil-value-chain">Open the repository</a></footer>
+</article>
+
+<section class="more" data-bg="white" id="more">
+  <h2>And eleven more</h2>
+  <div class="mosaic">
+    <a class="m-search" href="https://github.com/yassine140903/msmarco-search-engine">
+      <h3>Search over 8.8 million passages</h3>
+      <p>BM25 and dense retrieval, fused and reranked behind an API. The cross-encoder doubled MRR@10 over 6,980 test queries.</p>
+      <div class="mrr" aria-hidden="true"><span style="--v:.1823"><i></i>BM25 alone <b>0.182</b></span><span style="--v:.366"><i></i>With reranking <b>0.366</b></span></div>
+      <small>Elasticsearch, FAISS, sentence-transformers, FastAPI</small>
     </a>
-    <a class="contact-card" href="https://github.com/yassine140903" target="_blank">
-      <i class="ti ti-brand-github"></i>
-      <div>
-        <div class="contact-label">GitHub</div>
-        <div class="contact-sub">yassine140903</div>
-      </div>
+    <a class="m-snake" href="https://github.com/yassine140903/Q-learning-snake">
+      <canvas id="snake" role="img" aria-label="A snake game being played by an agent that is learning as you watch"></canvas>
+      <h3>A snake that teaches itself</h3>
+      <p>It started knowing nothing when you arrived. This is the same Q-learning agent, training live on this page.</p>
+      <small id="snake-out"></small>
     </a>
-    <a class="contact-card" href="mailto:benjemaayassine00@gmail.com">
-      <i class="ti ti-mail"></i>
-      <div>
-        <div class="contact-label">Email</div>
-        <div class="contact-sub">benjemaayassine00@gmail.com</div>
-      </div>
+    <a class="m-green" href="https://github.com/yassine140903/PlantVillage-classification">
+      <h3>Plant disease from a leaf photo</h3>
+      <p>Eight classes of tomato, potato and pepper leaves. EfficientNetB0 reached 99.0% accuracy, against 91.0% for an SVM.</p>
+      <small>TensorFlow, OpenCV, Streamlit</small>
     </a>
+    <a class="m-sky" href="https://github.com/yassine140903/JobScout">
+      <h3>JobScout</h3>
+      <p>Reads your CV, collects European job postings and ranks them by fit. Your CV never leaves your computer.</p>
+      <small>sentence-transformers, FastAPI, HTMX, SQLite</small>
+    </a>
+    <a class="m-yellow" href="https://github.com/yassine140903/student-management-microservices">
+      <h3>Student management in microservices</h3>
+      <p>Spring Boot services behind a gateway, with CQRS, circuit breakers, load balancing, tracing and an Angular front end.</p>
+      <small>Java, Spring Cloud, Axon, Angular, Grafana</small>
+    </a>
+    <a class="m-plain" href="https://github.com/yassine140903/fake-news-detector-with-bert">
+      <h3>Grading political claims with BERT</h3>
+      <p>Six levels, from true to “pants on fire”. It reached only about 29% accuracy, a good lesson in how little a sentence says without context.</p>
+      <small>PyTorch, Transformers</small>
+    </a>
+    <a class="m-cobalt" href="https://github.com/yassine140903/FilmManagmentMobile">
+      <h3>CineMatch</h3>
+      <p>A mobile app that matches people by film taste. Team project; I built sign-in, the home screen and profiles.</p>
+      <small>Flutter, Firebase</small>
+    </a>
+    <a class="m-plain" href="https://github.com/yassine140903/movie-recommendation-system">
+      <h3>Movie recommender</h3>
+      <p>Blends what similar viewers liked with what a film is about, 70 to 30.</p>
+      <small>scikit-learn, Flask, TMDB</small>
+    </a>
+    <a class="m-sky" href="https://github.com/yassine140903/chatbot-in-python">
+      <h3>Intent chatbot</h3>
+      <p>A small neural network that works out what you want and picks a reply.</p>
+      <small>PyTorch, NLTK, Streamlit</small>
+    </a>
+    <a class="m-plain" href="https://github.com/yassine140903/projet-spring">
+      <h3>Classroom API</h3>
+      <p>Classes, courses and users for the faculty, with documented endpoints.</p>
+      <small>Spring Boot, PostgreSQL, Swagger</small>
+    </a>
+    <a class="m-plain" href="https://github.com/yassine140903/projet_full-DABSHY">
+      <h3>Dabshy</h3>
+      <p>An online clothing shop, built as a team project.</p>
+      <small>Angular, Express, MongoDB</small>
+    </a>
+    <a class="m-all" href="https://github.com/yassine140903?tab=repositories"><canvas data-tiles="2" aria-hidden="true"></canvas><span>All repositories on GitHub</span></a>
   </div>
 </section>
 
-<footer>
-  © 2026 Yassine Ben Jemaa
-</footer>
+<section class="about" data-bg="yellow" id="about">
+  <img src="assets/yassine.webp" alt="Portrait of Yassine Ben Jemaa" width="800" height="800" loading="lazy">
+  <div class="about-text">
+    <h2>About me</h2>
+    <p class="lead">My degree is in software engineering. The machine learning is self-taught, project by project, over the last two years.</p>
+    <p>What interests me most starts after the notebook: how a model is served, how you notice it getting worse, and how it retrains without someone remembering to do it. I like to write down how I’ll read a result before I run the test, and I publish the ones that disappoint.</p>
+    <p>I speak Arabic, French and English.</p>
+  </div>
+  <dl class="skills">
+    <div><dt>Models</dt><dd>PyTorch, scikit-learn, LightGBM, Transformers, SHAP</dd></div>
+    <div><dt>Retrieval and LLMs</dt><dd>RAG, hybrid search, reranking, LLM evaluation, Qdrant, Elasticsearch, FAISS</dd></div>
+    <div><dt>Data</dt><dd>SQL, Kafka and Redpanda, Redis, PostgreSQL, dbt, DuckDB, Power BI, SSIS</dd></div>
+    <div><dt>Running it</dt><dd>Docker, Airflow, Dagster, MLflow, Prometheus, Grafana, FastAPI</dd></div>
+    <div><dt>Languages</dt><dd>Python, Java, JavaScript and TypeScript, Dart</dd></div>
+  </dl>
+</section>
 
-<script>
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      if (e.isIntersecting) e.target.classList.add('visible');
-    });
-  }, { threshold: 0.08 });
-  document.querySelectorAll('section').forEach(s => observer.observe(s));
-  document.getElementById('hero').classList.add('visible');
-</script>
+<section class="certs" data-bg="white" id="certificates">
+  <h2>Ten certificates</h2>
+  <div class="cert-grid">
+    <ul id="cert-list">
+      <li><button type="button" aria-pressed="true" data-img="assets/certificates/nvidia-predictive-maintenance.webp" data-alt="NVIDIA certificate: Applications of AI for Predictive Maintenance"><b>Applications of AI for Predictive Maintenance</b><span>NVIDIA, November 2026</span></button><a href="https://learn.nvidia.com/certificates?id=_UCjXpiPQV-kaF7NUnMgCg" aria-label="Verify Applications of AI for Predictive Maintenance">Verify</a></li>
+      <li><button type="button" aria-pressed="false" data-img="assets/certificates/nvidia-deep-learning.webp" data-alt="NVIDIA certificate: Fundamentals of Deep Learning"><b>Fundamentals of Deep Learning</b><span>NVIDIA, December 2025</span></button><a href="https://learn.nvidia.com/certificates?id=7Mg-mLEmQo6JgBCcJ44sJA" aria-label="Verify Fundamentals of Deep Learning">Verify</a></li>
+      <li><button type="button" aria-pressed="false" data-img="assets/certificates/ibm-machine-learning.webp" data-alt="IBM certificate: Machine Learning with Python"><b>Machine Learning with Python</b><span>IBM, June 2026</span></button><a href="https://www.coursera.org/account/accomplishments/verify/X16QAVKKNW2M" aria-label="Verify Machine Learning with Python">Verify</a></li>
+      <li><button type="button" aria-pressed="false" data-img="assets/certificates/ibm-databases-sql.webp" data-alt="IBM certificate: Databases and SQL for Data Science with Python"><b>Databases and SQL for Data Science with Python</b><span>IBM, April 2026</span></button><a href="https://www.coursera.org/account/accomplishments/verify/APIVT3MJ8HRP" aria-label="Verify Databases and SQL for Data Science with Python">Verify</a></li>
+      <li><button type="button" aria-pressed="false" data-img="assets/certificates/ibm-data-analysis.webp" data-alt="IBM certificate: Data Analysis with Python"><b>Data Analysis with Python</b><span>IBM, March 2026</span></button><a href="https://www.coursera.org/account/accomplishments/verify/GFFLLABEHU16" aria-label="Verify Data Analysis with Python">Verify</a></li>
+      <li><button type="button" aria-pressed="false" data-img="assets/certificates/ibm-python.webp" data-alt="IBM certificate: Python for Data Science, AI and Development"><b>Python for Data Science, AI &amp; Development</b><span>IBM, March 2026</span></button><a href="https://www.coursera.org/account/accomplishments/verify/BMI7EN2GMBUK" aria-label="Verify Python for Data Science, AI and Development">Verify</a></li>
+      <li><button type="button" aria-pressed="false" data-img="assets/certificates/ibm-methodology.webp" data-alt="IBM certificate: Data Science Methodology"><b>Data Science Methodology</b><span>IBM, March 2026</span></button><a href="https://www.coursera.org/account/accomplishments/verify/OBRGJW2S0QN6" aria-label="Verify Data Science Methodology">Verify</a></li>
+      <li><button type="button" aria-pressed="false" data-img="assets/certificates/aws-cloud-quest.webp" data-alt="AWS badge: Cloud Quest, Cloud Practitioner"><b>Cloud Quest: Cloud Practitioner</b><span>AWS training badge, February 2026</span></button><a href="https://www.credly.com/badges/f295ff21-b42a-43ac-b6fe-636d41e2feb3" aria-label="Verify Cloud Quest: Cloud Practitioner">Verify</a></li>
+      <li><button type="button" aria-pressed="false" data-img="assets/certificates/aws-cloud-practitioner-essentials.webp" data-alt="AWS completion certificate: Cloud Practitioner Essentials"><b>Cloud Practitioner Essentials</b><span>AWS course, February 2026</span></button></li>
+      <li><button type="button" aria-pressed="false" data-img="assets/certificates/aws-ml-ai-fundamentals.webp" data-alt="AWS completion certificate: Fundamentals of Machine Learning and Artificial Intelligence"><b>Fundamentals of Machine Learning and AI</b><span>AWS course, February 2026</span></button></li>
+    </ul>
+    <div id="cert-stage"><button type="button" id="cert-open" aria-label="Enlarge this certificate"><img src="assets/certificates/nvidia-predictive-maintenance.webp" alt="NVIDIA certificate: Applications of AI for Predictive Maintenance" width="824" height="732" loading="lazy"></button></div>
+  </div>
+  <dialog id="cert-dialog" aria-label="Certificate"><img src="assets/certificates/nvidia-predictive-maintenance.webp" alt="" loading="lazy"><form method="dialog"><button class="btn">Close</button></form></dialog>
+</section>
 
+<section class="contact" data-bg="cobalt" id="contact">
+  <div>
+  <h2>Contact</h2>
+  <p class="mail"><a href="mailto:benjemaayassine00@gmail.com">benjemaayassine00<wbr>@gmail.com</a></p>
+  <p class="actions"><button class="btn" id="copy-mail" type="button" data-mail="benjemaayassine00@gmail.com">Copy address</button><a class="btn" href="assets/cv/Yassine_Ben_Jemaa_CV_EN.pdf" download>Download CV</a><a class="btn ghost" href="assets/cv/Yassine_Ben_Jemaa_CV_FR.pdf" download hreflang="fr">CV in French</a><a class="btn ghost" href="https://www.linkedin.com/in/yassine-ben-jemaa-64a44732b/">LinkedIn</a><a class="btn ghost" href="https://github.com/yassine140903">GitHub</a></p>
+  </div>
+  <canvas data-tiles="6" aria-hidden="true"></canvas>
+</section>
+</main>
+
+<footer class="end"><p>© 2026 Yassine Ben Jemaa, Tunis</p><p><a href="#top">Back to the wall</a></p></footer>
+
+<script src="js/data.js" defer></script>
+<script src="js/models.js" defer></script>
+<script src="js/site.js" defer></script>
+<script src="js/wall.js" defer></script>
+<script src="js/demos.js" defer></script>
 </body>
 </html>

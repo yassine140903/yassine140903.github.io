@@ -1,0 +1,100 @@
+% Compile with pdflatex (works on Overleaf as is).
+\documentclass[8pt,letterpaper]{extarticle}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{cmap}
+\usepackage[sfdefault,light]{roboto}
+\usepackage[left=27pt,right=27pt,top=20pt,bottom=18pt]{geometry}
+\usepackage{enumitem,microtype}
+\usepackage[hidelinks,pdfauthor={Yassine Ben Jemaa},pdftitle={Yassine Ben Jemaa, ML Engineer, CV},pdflang={en}]{hyperref}
+\input{glyphtounicode}\pdfgentounicode=1
+\DisableLigatures[f]{encoding=*,family=*} % keeps words like MLflow searchable
+\pagestyle{empty}\setlength{\parindent}{0pt}\setlength{\parskip}{0pt}
+\newcommand{\sz}[1]{\fontsize{#1}{\dimexpr#1pt*118/100\relax}\selectfont}
+\newcommand{\cvsection}[1]{\vspace{6pt}{\sz{10}\bfseries #1}\par\vspace{-5.8pt}\rule{\linewidth}{.4pt}\par\vspace{1.4pt}}
+\newcommand{\entry}[2]{{\sz{8.8}\bfseries #1}\hfill{\sz{8}#2}\par}
+\newcommand{\sub}[2]{{\sz{8}\itshape #1\hfill #2}\par}
+\newcommand{\link}[2]{\href{#1}{\sz{8}\bfseries\itshape [#2]}}
+\newcommand{\gh}{https://github.com/yassine140903}
+\newlist{points}{itemize}{1}
+\setlist[points]{label={\bfseries --},leftmargin=11pt,labelsep=4.5pt,topsep=1.2pt,itemsep=.5pt,parsep=0pt,partopsep=0pt,before=\sz{7.9},after=\vspace{3.4pt}}
+\newcommand{\skill}[2]{{\sz{8.5}\textbf{#1} #2}\par\vspace{.7pt}}
+\newcommand{\sep}{\quad\textperiodcentered\quad}
+\begin{document}
+\begin{center}
+{\sz{17.2}\bfseries Yassine Ben Jemaa}\\[1.5pt]
+{\sz{10}\itshape ML Engineer | MLOps \& Production ML Systems | Applied Deep Learning}\\[2pt]
+{\sz{9}+216 90 353 853\sep\href{mailto:benjemaayassine00@gmail.com}{benjemaayassine00@gmail.com}\sep\href{https://linkedin.com/in/yassine-ben-jemaa-64a44732b}{linkedin.com/in/yassine-ben-jemaa-64a44732b}\\[.5pt]
+\href{https://yassine140903.github.io}{yassine140903.github.io}\sep\href{https://github.com/yassine140903}{github.com/yassine140903}\sep Hammam Lif, Tunisia}
+\end{center}
+\vspace{-7pt}
+\cvsection{Professional Summary}
+{\sz{8.8}Final-year Software Engineering student specializing in production machine learning systems. Builds end-to-end pipelines that carry a model from calibration through streaming inference, explainability, and automated retraining rather than stopping at a notebook. Seeking a final-year engineering internship (PFE) in ML engineering or applied research from January 2027.\par}
+
+\cvsection{Professional Experience}
+\entry{ML Engineer Intern}{Jun 2026 -- Jul 2026}
+\sub{Amen Bank --- DCSI}{Tunis, Tunisia}
+\begin{points}
+\item Sole engineer on a prototype real-time behavioral anomaly detection system for branch teller operations, from data generation to the supervisor dashboard, covering the four core transaction types. Developed and demonstrated on internal machines rather than deployed to production. Detailed below.
+\item Encoded Tunisian AML regulation (BCT/CTAF reporting thresholds, Law n°41-2024 cheque ceiling) as a deterministic rule layer alongside the ML signal.
+\end{points}
+\entry{BI Engineer Intern}{Summer 2024 \& Summer 2025}
+\sub{Poulina Group Holding}{Tunis, Tunisia}
+\begin{points}
+\item Built an SSIS ETL pipeline consolidating multiple SQL Server sources, a PowerApps internal management application, and a Power BI dashboard for business KPIs.
+\end{points}
+
+\cvsection{Engineering Projects}
+\entry{Real-Time Behavioral Anomaly Detection Platform \link{\gh/Real-Time-User-Behavior-Anomaly-Detection-Platform}{repo}}{Jun 2026 -- Jul 2026}
+\sub{ML Engineer --- built during internship at Amen Bank, DCSI}{Tunis, Tunisia}
+\begin{points}
+\item \textbf{Architecture:} Built a four-stage Kafka streaming pipeline (Redpanda) partitioned by client to preserve per-client temporal ordering, with Redis for millisecond hot-profile reads and PostgreSQL as durable store, across 20 containerized services.
+\item \textbf{Modeling:} Fused an autoencoder (point anomaly) with an LSTM (sequence deviation) via percentile normalization and sigmoid weighting on account age, with a three-tier cold-start policy for clients lacking history. AUC 0.97 / 0.94 on synthetic labeled data.
+\item \textbf{Explainability \& MLOps:} Shipped SHAP attributions with every alert. Automated retraining on three independent triggers (weekly cron, Prometheus drift alerts, supervisor rejection divergence) through Airflow DAGs with MLflow tracking and AUC-gated promotion.
+\end{points}
+\entry{GDPR RAG Knowledge Platform \link{\gh/production-rag-pipeline}{repo}}{2026}
+\sub{Personal Project --- LLM Systems \& Information Retrieval}{}
+\begin{points}
+\item \textbf{Retrieval:} Built a hybrid dense + BM25 pipeline over the full GDPR corpus (99 articles) using hierarchical ``match small, return big'' chunking, fused via Reciprocal Rank Fusion and cross-encoder reranking.
+\item \textbf{Evaluation:} Compared four versions on 55 test questions drawn from real users. Improving retrieval raised the key facts present in the answers from 24 to 39 of 91. An agent reached 45, not a significant gain (p = 0.42), so the simpler system stays the default.
+\item \textbf{Judge validation:} Rated 25 answers by hand to test the LLM judge (kappa 0.49 on key facts, 0.19 on faithfulness, so excluded from comparisons).
+\end{points}
+\entry{TEDxTN: Tunisian Arabic Speech Recognition \& Translation \link{\gh/TEDxTN}{repo} \link{https://www.kaggle.com/code/yassine2003/tedxtn-demo}{demo}}{Nov 2026 -- Dec 2026}
+\sub{Course Project --- Generative AI \& NLP}{}
+\begin{points}
+\item Fine-tuned Whisper-small and w2v-BERT 2.0 on Tunisian Arabic talks mixed with French: word error rate from 119\% (zero-shot Whisper) to 26\% (w2v-BERT).
+\item Compared end-to-end translation into English with a w2v-BERT + NLLB-600M cascade, which scored best: 29.3 BLEU against 20.0 on six test talks.
+\end{points}
+\entry{Lifetime Credit Risk with Conditioned Markov Chains \link{\gh/credit-migration}{repo} \link{\gh/credit-migration/blob/main/docs/paper.pdf}{paper}}{2026}
+\sub{Personal Project --- Risk Modeling}{}
+\begin{points}
+\item Forecast 405,672 Freddie Mac mortgages 60 months ahead with a LightGBM transition model, cutting total error from 71 to 43 percentage points against a homogeneous Markov chain. The paper also reports where it loses: five-year defaults, 0.46\% predicted against 7.48\% observed.
+\end{points}
+\entry{Monte Carlo Simulation Engine for Derivative Pricing \link{\gh/monte-carlo-pricer}{repo}}{2026}
+\sub{Personal Project --- Numerical Simulation \& Scientific Computing}{}
+\begin{points}
+\item Wrote vectorized NumPy path generation for three stochastic models calibrated on historical data, with variance reduction and convergence checks against an analytic benchmark. Option prices with Greeks and confidence intervals, VaR and CVaR on correlated portfolios. 491 tests, FastAPI, React.
+\end{points}
+\entry{Data Projects}{2026}
+\begin{points}
+\item \textbf{Leakage Lab} \link{\gh/leakage-lab}{repo}\textbf{:} Measured how much features that ignore time flatter a model: 0.843 AUC reported, 0.738 delivered, 0.792 when built correctly.
+\item \textbf{Olive Oil Value Chain} \link{\gh/olive-oil-value-chain}{repo}\textbf{:} Power BI report on a UN Comtrade pipeline (Python, dbt, DuckDB, Dagster) with 118 dbt tests, within 3.7\% of official figures.
+\item \textbf{MS MARCO Search Engine} \link{\gh/msmarco-search-engine}{repo}\textbf{:} Search over 8.8M passages; cross-encoder reranking raised MRR@10 from 0.182 to 0.366 on 6,980 queries.
+\end{points}
+
+\cvsection{Technical Skills}
+\skill{Languages \& Core:}{Python, SQL, Java, JavaScript, TypeScript, Git, Linux, Docker}
+\skill{ML \& Deep Learning:}{PyTorch, scikit-learn, LightGBM, Transformers, SHAP, Autoencoders, LSTMs, Anomaly Detection, NumPy, SciPy}
+\skill{LLM \& Retrieval:}{RAG, LangChain, LangGraph, Hybrid Retrieval, Qdrant, Elasticsearch, FAISS, Cross-Encoder Reranking, LLM-as-Judge Evaluation}
+\skill{Data \& Streaming:}{Kafka / Redpanda, Redis, PostgreSQL, MongoDB, DuckDB, dbt, SSIS, Power BI, ETL Pipelines}
+\skill{MLOps \& Observability:}{MLflow, Apache Airflow, Dagster, Prometheus, Grafana, FastAPI, Docker Compose}
+\skill{Human Languages:}{Arabic (Native), French (Proficient), English (Proficient)}
+
+\cvsection{Education \& Certifications}
+\entry{Faculty of Sciences of Tunis, University of Tunis El Manar}{2022 -- 2027}
+\sub{Engineering Degree in Software Engineering (Cycle Ingénieur)}{Tunis, Tunisia}
+{\sz{8}\textbf{Baccalauréat in Mathematics} --- With High Distinction (Très Bien)\hfill 2022\par\vspace{2pt}
+\textbf{NVIDIA:} Applications of AI for Predictive Maintenance, Fundamentals of Deep Learning\par
+\textbf{IBM:} Machine Learning with Python, Databases and SQL for Data Science, Data Analysis with Python, Python for Data Science, Data Science Methodology\par
+\textbf{AWS training:} Cloud Quest: Cloud Practitioner, Cloud Practitioner Essentials, Fundamentals of Machine Learning and AI\par}
+\end{document}
