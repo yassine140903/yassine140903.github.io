@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Yassine Ben Jemaa, ML/AI engineer</title>
-<meta name="description" content="ML/AI engineer and final-year software engineering student in Tunis, building production machine learning: anomaly detection, retrieval, speech and risk models. Available for a six-month internship from January 2027 in France or Germany.">
+<meta name="description" content="ML/AI engineer and final-year software engineering student in Tunis, building end-to-end machine learning systems: anomaly detection, retrieval, speech and risk models. Available for a six-month internship from February 2027 in Tunisia, France or Germany.">
 <link rel="canonical" href="https://yassine140903.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://yassine140903.github.io/">
@@ -40,8 +40,8 @@
   <div class="block" id="intro">
     <h1 id="name">Yassine Ben&nbsp;Jemaa</h1>
     <p class="role">ML/AI engineer</p>
-    <p class="lead">I build machine learning for production, then measure honestly whether it works.</p>
-    <p>Final-year software engineering student in Tunis, looking for a six-month end-of-studies internship (PFE) in France or Germany <strong>from January 2027</strong>.</p>
+    <p class="lead">I build ML systems end to end, then measure honestly whether they work.</p>
+    <p>Final-year software engineering student in Tunis, looking for a six-month end-of-studies internship (PFE) in Tunisia, France or Germany <strong>from February 2027</strong>.</p>
     <p class="actions"><a class="btn" href="#work">See the work</a><a class="btn ghost" href="assets/cv/Yassine_Ben_Jemaa_CV_EN.pdf" download>Download CV</a><a href="assets/cv/Yassine_Ben_Jemaa_CV_FR.pdf" download hreflang="fr">CV in French</a></p>
     <p class="actions links"><a href="mailto:benjemaayassine00@gmail.com">Email</a><a href="https://github.com/yassine140903">GitHub</a><a href="https://www.linkedin.com/in/yassine-ben-jemaa-64a44732b/">LinkedIn</a></p>
   </div>
@@ -56,7 +56,7 @@
   <h2>Experience and studies</h2>
   <ol>
     <li><p class="when">June to July 2026</p><div><h3>Machine learning engineer intern, Amen Bank</h3><p>Sole engineer on a real-time anomaly detection platform for branch teller operations, designed for branch supervisors and the compliance team. Encoded Tunisian anti-money-laundering rules next to the models, and automated retraining on three triggers: a weekly schedule, detected drift, and disagreement with supervisors. <a href="#anomaly">Try a small version</a></p></div></li>
-    <li><p class="when">July 2025 and July 2024</p><div><h3>Business intelligence intern, Poulina Group Holding</h3><p>Two summers: an SSIS pipeline bringing several SQL Server databases together, an internal management app in Power Apps, and a Power BI dashboard to follow business indicators.</p></div></li>
+    <li><p class="when">July 2025 and July 2024</p><div><h3>Business intelligence intern, Poulina Group Holding</h3><p>Built SSIS pipelines loading CSV files into SQL Server, an internal management app in Power Apps, and a Power BI dashboard.</p></div></li>
     <li><p class="when">2022 to 2027</p><div><h3>Engineering degree in software engineering, Faculty of Sciences of Tunis</h3><p>National engineering diploma (five years after the baccalaureate), University of Tunis El Manar.</p></div></li>
     <li><p class="when">2022</p><div><h3>Baccalaureate in mathematics</h3><p>With high distinction (mention très bien).</p></div></li>
   </ol>
@@ -119,6 +119,24 @@
     <p id="facts-note" class="say" aria-live="polite"></p>
   </div>
   <footer><p>FastAPI, Qdrant, Elasticsearch, sentence-transformers, Prometheus, Grafana, Docker, about 650 unit tests</p><a class="btn" href="https://github.com/yassine140903/production-rag-pipeline">Open the repository</a></footer>
+</article>
+
+<article class="room left" data-bg="green" id="oliveoil">
+  <div class="demo">
+    <svg id="olive" height="340" role="img" aria-label="Export price of olive oil in dollars per kilo, Italy above Tunisia every year from 2012 to 2023"></svg>
+    <p id="olive-out" class="say" aria-live="polite"></p>
+    <div class="sliders one"><label for="year">Pick a year<input id="year" type="range" min="0" max="11" value="8"></label></div>
+  </div>
+  <header>
+    <h3>Where the value in olive oil goes</h3>
+    <p class="lead">Tunisia ships olive oil in bulk; Italy bottles it and sells it on. A three-page Power BI report on a pipeline I wrote from scratch: UN trade data and Olive Council files, through Python, dbt and DuckDB.</p>
+    <dl class="figures">
+      <div><dt>dbt tests</dt><dd>118</dd></div>
+      <div><dt>gap to official Olive Council data</dt><dd>3.7%</dd></div>
+    </dl>
+    <p class="limit">Trade data shows border prices, not who keeps the profit.</p>
+  </header>
+  <footer><p>Power BI, DAX, dbt, DuckDB, Dagster, UN Comtrade API</p><a class="btn" href="https://github.com/yassine140903/olive-oil-value-chain">Open the repository</a></footer>
 </article>
 
 <article class="room wide" data-bg="yellow" id="speech">
@@ -224,24 +242,6 @@
     <p class="note">The customer is invented; the results on the page come from 84,536 real rows.</p>
   </div>
   <footer><p>DuckDB, pandas, LightGBM, ASOF joins, three independent implementations checked against each other</p><a class="btn" href="https://github.com/yassine140903/leakage-lab">Open the repository</a></footer>
-</article>
-
-<article class="room left" data-bg="green" id="oliveoil">
-  <div class="demo">
-    <svg id="olive" height="340" role="img" aria-label="Export price of olive oil in dollars per kilo, Italy above Tunisia every year from 2012 to 2023"></svg>
-    <p id="olive-out" class="say" aria-live="polite"></p>
-    <div class="sliders one"><label for="year">Pick a year<input id="year" type="range" min="0" max="11" value="8"></label></div>
-  </div>
-  <header>
-    <h3>Where the value in olive oil goes</h3>
-    <p class="lead">Tunisia ships olive oil in bulk; Italy bottles it and sells it on. A three-page Power BI report on a pipeline I wrote from scratch: UN trade data and Olive Council files, through Python, dbt and DuckDB.</p>
-    <dl class="figures">
-      <div><dt>dbt tests</dt><dd>118</dd></div>
-      <div><dt>gap to official Olive Council data</dt><dd>3.7%</dd></div>
-    </dl>
-    <p class="limit">Trade data shows border prices, not who keeps the profit.</p>
-  </header>
-  <footer><p>Power BI, DAX, dbt, DuckDB, Dagster, UN Comtrade API</p><a class="btn" href="https://github.com/yassine140903/olive-oil-value-chain">Open the repository</a></footer>
 </article>
 
 <section class="more" data-bg="white" id="more">

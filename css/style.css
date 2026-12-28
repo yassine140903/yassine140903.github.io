@@ -296,10 +296,10 @@ dialog::backdrop { background: rgb(15 27 76 / .8); }
   body { font-size: 17px; }
   .brand { display: none; }
   .nav { padding-inline: 14px 4px; gap: 4px; } .nav nav { flex: 1; justify-content: space-between; gap: 6px; } .nav nav a { font-size: .95rem; }
-  .hero { min-height: 0; display: flex; flex-direction: column; padding-top: calc(var(--t) * 4); }
+  .hero { min-height: 0; display: flex; flex-direction: column; gap: calc(var(--t) * 4); }  /* the gap is where the wall shows */
   .block, #intro, #game { position: relative; inset: auto; width: 100%; }
   #intro { padding: 26px 18px; gap: 14px; } #intro h1 { font-size: clamp(2.5rem, 12.4vw, 4rem); }
-  #game { order: -1; background: var(--cobalt); color: #fff; padding: 14px 18px; } #game .btn { background: #fff; color: var(--ink); border-color: #fff; } #game-bars i { background: #fff; } #game-bars .hit { background: #ff7a60; }
+  #game { background: var(--cobalt); color: #fff; padding: 14px 18px; } #game .btn { background: #fff; color: var(--ink); border-color: #fff; } #game-bars i { background: #fff; } #game-bars .hit { background: #ff7a60; }
   .below, .sliders { grid-template-columns: 1fr; }
   #stream { height: 300px; } #stream-log { grid-template-columns: 1fr; min-height: 236px; align-content: start; } #stream-log li:nth-child(n+3) { display: none; }
   .buttons button { flex: 1 1 auto; padding-inline: 12px; }
